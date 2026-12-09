@@ -5,10 +5,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
+      - name: Accept Android SDK & NDK licenses
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
       - name: Enable local unlock & build APK
         run: |
           cd android
@@ -19,3 +23,4 @@ jobs:
         with:
           name: llm-hub-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
